@@ -9,4 +9,5 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
+.tmp-study-test/
 .DS_Store
