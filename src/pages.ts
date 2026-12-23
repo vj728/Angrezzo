@@ -97,9 +97,9 @@ ${body}
 </html>`;
 }
 
-// The Lexicommons mark: the ink drop, Lexicommons' character (public/icons/mark.svg, drawn from its rig), in the tile.
-const MARK = `<img class="lx-signin-mark" src="/icons/mark.svg" alt="" aria-hidden="true">`;
-const BRAND = `<a class="lx-signin-brand" href="/" aria-label="Lexicommons home">${MARK}<span>Lexicommons</span></a>`;
+// The Angrezzo mark: the smiling kite mascot (public/icons/angrezzo-kite-transparent.svg).
+const MARK = `<img class="lx-signin-mark" src="/icons/angrezzo-kite-transparent.svg" alt="" aria-hidden="true">`;
+const BRAND = `<a class="lx-signin-brand" href="/" aria-label="Angrezzo home">${MARK}<span>Angrezzo</span></a>`;
 
 /** A notice and its sentence: right (a check), wrong (a cross), or info (no meaning color, an info mark). */
 function notice(meaning: "right" | "wrong" | "info", text: string, { id, hidden = false }: { id?: string; hidden?: boolean } = {}): string {
@@ -191,7 +191,7 @@ export function loginPage(next: string, options: LoginOptions = {}): string {
   const error = signInErrorText(options.error ?? null, options.provider);
   const lead = connecting
     ? `<h1 data-part="page-title">Sign in to connect ${escapeHtml(connecting)}</h1>
-<p class="lx-muted">${escapeHtml(connecting)} wants to use your Lexicommons account. Sign in first; then you choose whether to let it.</p>`
+<p class="lx-muted">${escapeHtml(connecting)} wants to use your Angrezzo account. Sign in first; then you choose whether to let it.</p>`
     : `<h1 data-part="page-title">Learn a language for free.</h1>`;
   const notices = [
     deleted ? notice("right", "Your account has been deleted.") : "",
@@ -215,7 +215,7 @@ ${AGREE}
   // drop (signin.css, data-mode="new"), so the name field and Create account sit high, clear of the keyboard as the name is typed.
   if (newcomer) {
     return lxLayout(
-      "Create your account · Lexicommons",
+      "Create your account · Angrezzo",
       `${notices}
 <section class="lx-signin-ways" aria-labelledby="new-title" id="auth" data-next="${escapeHtml(next)}" data-mode="new">
 <h1 data-part="page-title" id="new-title">Create your account</h1>
@@ -234,7 +234,7 @@ ${options.recovery ? `<p class="lx-signin-note lx-small" id="recover-link"><a hr
     );
   }
   return lxLayout(
-    connecting ? `Sign in to connect ${connecting} · Lexicommons` : "Sign in · Lexicommons",
+    connecting ? `Sign in to connect ${connecting} · Angrezzo` : "Sign in · Angrezzo",
     `<div class="lx-signin-lead">
 ${lead}
 </div>
@@ -268,7 +268,7 @@ ${createForm()}
  */
 export function recoverPage(next: string): string {
   return lxLayout(
-    "Get back in · Lexicommons",
+    "Get back in · Angrezzo",
     `<div class="lx-signin-lead">
 <h1 data-part="page-title">Get back in with your email</h1>
 <p class="lx-muted">If your account has an email, a 6-digit code goes to it. Type it here: no link to click.</p>
@@ -324,7 +324,7 @@ export function newAccountPage(
     "Create your account · Lexicommons",
     `<div class="lx-signin-lead">
 <h1 data-part="page-title">Create your account</h1>
-<p class="lx-muted">No Lexicommons account uses ${names.length > 1 ? "these" : "this"} yet:</p>
+<p class="lx-muted">No Angrezzo account uses ${names.length > 1 ? "these" : "this"} yet:</p>
 <ul class="lx-signin-pending">${which}</ul>
 </div>
 ${
@@ -363,10 +363,10 @@ export function consentPage(user: { name: string }, consent: ConsentDescription,
   const scopes = consent.scope.length ? consent.scope : DEFAULT_SCOPES;
   const initials = user.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => [...w][0]!.toUpperCase()).join("") || "?";
   return lxLayout(
-    `Connect ${consent.clientName} · Lexicommons`,
+    `Connect ${consent.clientName} · Angrezzo`,
     `<div class="lx-signin-lead">
 <h1 data-part="page-title">Connect ${escapeHtml(consent.clientName)}?</h1>
-<p class="lx-muted">${escapeHtml(consent.clientName)} wants to use your Lexicommons account.</p>
+<p class="lx-muted">${escapeHtml(consent.clientName)} wants to use your Angrezzo account.</p>
 </div>
 <p class="lx-consent-origin" data-state="${consent.clientDomain ? "verified" : "unverified"}">${verified}</p>
 <section data-part="card" class="lx-consent-card">
@@ -392,12 +392,12 @@ ${hiddenNext(switchNext)}
 export function messagePage(title: string, message: string, status = 400): Response {
   return new Response(
     lxLayout(
-      `${title} · Lexicommons`,
+      `${title} · Angrezzo`,
       `<div class="lx-signin-lead">
 <h1 data-part="page-title">${escapeHtml(title)}</h1>
 <p class="lx-muted">${escapeHtml(message)}</p>
 </div>
-<p><a data-part="button" data-variant="gray" data-size="lg" data-block href="/app/">Back to Lexicommons</a></p>`,
+<p><a data-part="button" data-variant="gray" data-size="lg" data-block href="/app/">Back to Angrezzo</a></p>`,
     ),
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
   );
@@ -405,9 +405,9 @@ export function messagePage(title: string, message: string, status = 400): Respo
 
 export function gatePage(next: string, error?: string): string {
   return layout(
-    "Lexicommons",
+    "Angrezzo",
     `<img class="gate-mark" src="/icons/mark.svg" alt="" aria-hidden="true">
-<h1 class="head">Lexicommons</h1>
+<h1 class="head">Angrezzo</h1>
 <p class="muted">Enter the password to continue.</p>
 <form method="post" action="/_gate" class="stack">
   <input type="hidden" name="next" value="${escapeHtml(next)}">
@@ -436,7 +436,7 @@ export function reportPage(): string {
   const row = (key: string, along: string, value = "") =>
     `<li data-part="list-row"><span class="lx-row-text"><span class="lx-row-title">${escapeHtml(say(key))}</span></span><span class="lx-row-end lx-row-value" data-along="${along}">${escapeHtml(value)}</span></li>`;
   return lxLayout(
-    `${say("settings.report.title")} · Lexicommons`,
+    `${say("settings.report.title")} · Angrezzo`,
     `<div class="lx-signin-lead">
 <h1 data-part="page-title">${escapeHtml(say("settings.report.title"))}</h1>
 <p class="lx-muted" id="report-lead">${escapeHtml(say("settings.report.signedOutLead"))}</p>
@@ -472,7 +472,7 @@ ${notice("wrong", "", { id: "report-error", hidden: true })}
  */
 export function notFoundPage(): string {
   return lxLayout(
-    `${say("core.notFound.title")} · Lexicommons`,
+    `${say("core.notFound.title")} · Angrezzo`,
     `<div class="lx-signin-lead">
 <h1 data-part="page-title">${escapeHtml(say("core.notFound.title"))}</h1>
 <p class="lx-muted">${escapeHtml(say("core.notFound.sub"))}</p>

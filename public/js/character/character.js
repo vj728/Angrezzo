@@ -822,10 +822,13 @@ class Tinta extends HTMLElement {
     return this.stills.get(key);
   }
 
-  show(content, view) {
-    const box = view.join(" ");
-    if (this.svg.getAttribute("viewBox") !== box) this.svg.setAttribute("viewBox", box);
-    this.svg.innerHTML = content;
+  show(_content, _view) {
+    // Angrezzo kite mascot (public/icons/angrezzo-kite-transparent.svg) replaces the ink drop rig.
+    if (this.svg.getAttribute("viewBox") !== "0 0 512 512") this.svg.setAttribute("viewBox", "0 0 512 512");
+    if (!this.svg.dataset.kite) {
+      this.svg.dataset.kite = "1";
+      this.svg.innerHTML = `<g transform="rotate(10 256 230)"><path d="M256 54L402 220L256 408L110 220Z" fill="#5BC8F5" stroke="#5BC8F5" stroke-width="24" stroke-linejoin="round"/><path d="M256 54L402 220H256Z" fill="#8EDBFA"/><ellipse cx="212" cy="215" rx="31" ry="38" fill="#fff"/><ellipse cx="300" cy="215" rx="31" ry="38" fill="#fff"/><circle cx="219" cy="221" r="18" fill="#0B1F4D"/><circle cx="293" cy="221" r="18" fill="#0B1F4D"/><circle cx="225" cy="213" r="6" fill="#fff"/><circle cx="299" cy="213" r="6" fill="#fff"/><path d="M218 275q38 48 76 0z" fill="#0B1F4D" stroke="#0B1F4D" stroke-width="10" stroke-linejoin="round"/><path d="M256 418q-35 28 0 45t-8 40" fill="none" stroke="#2F7FC1" stroke-width="8" stroke-linecap="round"/><path d="M258 454l34-18v36zM258 454l-34-18v36z" fill="#FFB52E"/></g>`;
+    }
   }
 
   draw(now, force = false) {

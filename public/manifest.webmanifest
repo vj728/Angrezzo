@@ -1,7 +1,7 @@
 {
-  "name": "Lexicommons",
-  "short_name": "Lexicommons",
-  "description": "A free language-learning app.",
+  "name": "Angrezzo",
+  "short_name": "Angrezzo",
+  "description": "हिंदी भाषियों के लिए अंग्रेज़ी सीखने का मुफ्त ऐप (Learn English from Hindi).",
   "id": "/app/",
   "start_url": "/app/",
   "scope": "/",

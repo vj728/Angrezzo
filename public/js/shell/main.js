@@ -770,7 +770,7 @@ function translateFrame(open) {
     if (state.todayScroll) page.scrollTop = state.todayScroll;
     state.todayScroll = 0;
   }
-  document.title = `${open ? "Translate" : (state.view?.view.title ?? "Home")} · Lexicommons`;
+  document.title = `${open ? "Translate" : (state.view?.view.title ?? "Home")} · Angrezzo`;
 }
 
 /**
@@ -951,7 +951,7 @@ function render(force = false, { kind = null, from = nav.i, replaced = false, sy
     placeAside(tab === "settings" && SPLIT.matches, rest);
     setHeader(entry.view.title, entry.view.back);
     setTabs(litTab({ tab, rest, params }));
-    document.title = `${entry.view.title} · Lexicommons`;
+    document.title = `${entry.view.title} · Angrezzo`;
     if (changed && !inSession && !inBook) {
       // The page scrolls in its own area (shell.css): a page kept goes back to where it was, a new one to the top, and
       // one gone back to where it was left (this entry's scroll).
